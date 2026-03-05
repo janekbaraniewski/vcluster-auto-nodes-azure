@@ -13,4 +13,10 @@ locals {
   security_group_id = nonsensitive(var.vcluster.nodeEnvironment.outputs.infrastructure["security_group_id"])
 
   vcluster_node_identity_id = nonsensitive(var.vcluster.nodeEnvironment.outputs.infrastructure["vcluster_node_identity_id"])
+
+  # GPU properties from node type
+  disk_size = try(tonumber(nonsensitive(var.vcluster.nodeType.spec.properties["disk-size"])), 100)
+
+  # Azure N-series VMs have NVIDIA GPUs: NC (compute), ND (high-perf), NV (visualization)
+  is_gpu_node = can(regex("^Standard_N[CDV]", local.instance_type))
 }

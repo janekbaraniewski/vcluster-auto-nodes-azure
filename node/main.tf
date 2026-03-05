@@ -65,7 +65,7 @@ resource "azurerm_linux_virtual_machine" "private_vm" {
   os_disk {
     caching              = "ReadWrite"
     storage_account_type = "Standard_LRS"
-    disk_size_gb         = 100
+    disk_size_gb         = local.disk_size
   }
 
   # Ubuntu 22.04 LTS
@@ -81,4 +81,15 @@ resource "azurerm_linux_virtual_machine" "private_vm" {
     "vcluster:name"      = local.vcluster_name
     "vcluster:namespace" = local.vcluster_namespace
   }
+}
+
+# Install NVIDIA GPU drivers on N-series VMs
+resource "azurerm_virtual_machine_extension" "nvidia_gpu_driver" {
+  count                      = local.is_gpu_node ? 1 : 0
+  name                       = "NvidiaGpuDriverLinux"
+  virtual_machine_id         = azurerm_linux_virtual_machine.private_vm.id
+  publisher                  = "Microsoft.HpcCompute"
+  type                       = "NvidiaGpuDriverLinux"
+  type_handler_version       = "1.11"
+  auto_upgrade_minor_version = true
 }

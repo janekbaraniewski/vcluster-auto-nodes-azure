@@ -181,6 +181,49 @@ privateNodes:
         values: ["Standard_D2s_v5", "Standard_D4s_v5", "Standard_D8s_v5"]
 ```
 
+## GPU support
+
+Auto Nodes supports GPU-accelerated instances on Azure. N-series VM sizes are detected automatically and provisioned with the NVIDIA GPU Driver Extension, which installs drivers after the VM boots.
+
+### Supported GPU VM families
+
+| Family | GPU | Example |
+| ------ | --- | ------- |
+| NC-series v3 | NVIDIA V100 | `Standard_NC6s_v3` |
+| NCas T4 v3 | NVIDIA T4 | `Standard_NC4as_T4_v3` |
+| NC A100 v4 | NVIDIA A100 | `Standard_NC24ads_A100_v4` |
+| NC H100 v5 | NVIDIA H100 | `Standard_NC40ads_H100_v5` |
+| ND A100 v4 | NVIDIA A100 | `Standard_ND96amsr_A100_v4` |
+| NV A10 v5 | NVIDIA A10 | `Standard_NV36ads_A10_v5` |
+
+```yaml
+privateNodes:
+  enabled: true
+  autoNodes:
+  - provider: ms-azure
+    dynamic:
+    - name: az-gpu-t4
+      nodeTypeSelector:
+      - property: instance-type
+        operator: In
+        values: ["Standard_NC4as_T4_v3", "Standard_NC8as_T4_v3"]
+    - name: az-gpu-a100
+      nodeTypeSelector:
+      - property: instance-type
+        operator: In
+        values: ["Standard_NC24ads_A100_v4"]
+```
+
+### GPU node type properties
+
+| Property        | Required | Default | Description                                                  |
+| --------------- | -------- | ------- | ------------------------------------------------------------ |
+| `disk-size`     | No       | `100`   | OS disk size in GB. GPU workloads typically need 200+.       |
+
+### GPU nodes
+
+GPU nodes are provisioned with the Azure NVIDIA GPU Driver Extension, which automatically installs the appropriate NVIDIA drivers after boot. Users are responsible for deploying their own GPU device plugin or GPU operator (e.g. NVIDIA GPU Operator) inside their vCluster to expose `nvidia.com/gpu` resources to the Kubernetes scheduler.
+
 ## Security considerations
 
 > **_NOTE:_** When deploying [Cloud Controller Manager (CCM)](https://kubernetes.io/docs/concepts/architecture/cloud-controller/) and [Container Storage Interface (CSI)](https://kubernetes.io/blog/2019/01/15/container-storage-interface-ga/) with Auto Nodes, permissions are granted through user assigned managed identity.

@@ -57,4 +57,38 @@ spec:
         location: "eastus"
         resource-group: "*"
         subscription-id: "*"
-    
+    # GPU: NVIDIA T4
+    - name: nc4as-t4-v3
+      resources:
+        cpu: "4"
+        memory: 28Gi
+        nvidia.com/gpu: "1"
+      properties:
+        instance-type: Standard_NC4as_T4_v3
+        disk-size: "200"
+        location: "eastus"
+        resource-group: "*"
+        subscription-id: "*"
+    - name: nc8as-t4-v3
+      resources:
+        cpu: "8"
+        memory: 56Gi
+        nvidia.com/gpu: "1"
+      properties:
+        instance-type: Standard_NC8as_T4_v3
+        disk-size: "200"
+        location: "eastus"
+        resource-group: "*"
+        subscription-id: "*"
+    # GPU: NVIDIA A100
+    - name: nc24ads-a100-v4
+      resources:
+        cpu: "24"
+        memory: 220Gi
+        nvidia.com/gpu: "1"
+      properties:
+        instance-type: Standard_NC24ads_A100_v4
+        disk-size: "200"
+        location: "eastus"
+        resource-group: "*"
+        subscription-id: "*"
